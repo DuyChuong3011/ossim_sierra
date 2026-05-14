@@ -1,0 +1,17 @@
+# Bỏ qua các file thực thi
+os
+os.exe
+
+# Bỏ qua toàn bộ file object trong thư mục obj
+obj/*.o
+*.o
+
+# Bỏ qua file sinh ra tự động từ script
+src/*.lst
+
+# Bỏ qua cấu hình VS Code cá nhân (Tùy chọn)
+.vscode/
+
+# Bỏ qua các file rác của hệ điều hành (nếu có)
+.DS_Store
+Thumbs.db

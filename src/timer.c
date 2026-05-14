@@ -56,6 +56,7 @@ static void * timer_routine(void * args) {
 		}
 	}
 	pthread_exit(args);
+	return NULL;
 }
 
 void next_slot(struct timer_id_t * timer_id) {
