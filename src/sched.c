@@ -47,25 +47,21 @@ void init_scheduler(void) {
  */
 
  void check_slots(void){
+	int need_reset = 1;
 
-	/* if all non-empty queues have no more slot, reset their slot value */
-	for(unsigned long prio = 0; prio < MAX_PRIO; ++prio)
-		if(!empty(&mlq_ready_queue[prio]) && slot[prio] > 0){
-			/* exist a non-empty queue that has slot => no need to update => return */
-			return;
-		}
-	
-	/* reset all slots in all queues */
+	// Kiểm tra xem có hàng đợi nào KHÁC rỗng và VẪN CÒN slot không?
 	for(unsigned long prio = 0; prio < MAX_PRIO; ++prio){
-		if(!empty(&mlq_ready_queue[prio])){
-			/* exist a non-empty queue => reset its slot */
-			slot[prio] = MAX_PRIO - prio;
+		if(!empty(&mlq_ready_queue[prio]) && slot[prio] > 0){
+			need_reset = 0; // Nếu có hàng đợi nào khác rỗng và vẫn còn slot, không cần reset
+			break;
 		}
-		else {
-			/* reset the slot for empty queues */
-			slot[prio] = 0;
+	}
+	
+	// Nếu tất cả hàng đợi khác đều rỗng hoặc đã hết slot, reset lại slot cho tất cả hàng đợi
+	if(need_reset){
+		for(unsigned long prio = 0; prio < MAX_PRIO; ++prio){
+			slot[prio] = MAX_PRIO - prio; // Reset slot về giá trị ban đầu
 		}
-		
 	}
 }
 

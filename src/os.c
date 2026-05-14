@@ -98,6 +98,8 @@ static void * cpu_routine(void * args) {
 	}
 	detach_event(timer_id);
 	pthread_exit(NULL);
+
+	return NULL;
 }
 
 static void * ld_routine(void * args) {
@@ -138,6 +140,8 @@ static void * ld_routine(void * args) {
 	done = 1;
 	detach_event(timer_id);
 	pthread_exit(NULL);
+
+	return NULL;
 }
 
 static void read_config(const char * path) {

@@ -103,7 +103,7 @@
     *      [addr to addr + pgnum*PAGING_PAGESZ
     *      in page table caller->mm->pgd[]
     */
-   for (pgit; pgit < pgnum; pgit++){
+   for (pgit=0; pgit < pgnum; pgit++){
      if(frames == NULL){
        break;
      }
@@ -282,12 +282,23 @@
    struct vm_area_struct *vma0 = malloc(sizeof(struct vm_area_struct));
  
    mm->pgd = malloc(PAGING_MAX_PGN * sizeof(uint32_t));
+
+   // Để xoá sạch rác do malloc tạo ra, tránh lỗi khi truy cập vào pgd sau này
+   for (int i = 0; i < PAGING_MAX_PGN; i++) {
+      mm->pgd[i] = 0;
+  }
+
+  mm->fifo_pgn = NULL;
  
    /* By default the owner comes with at least one vma */
    vma0->vm_id = 0;
    vma0->vm_start = 0;
    vma0->vm_end = vma0->vm_start;
    vma0->sbrk = vma0->vm_start;
+
+   /*Ép danh sách vùng nhớ trống về NULL trước khi enlist */
+   vma0->vm_freerg_list = NULL;
+
    struct vm_rg_struct *first_rg = init_vm_rg(vma0->vm_start, vma0->vm_end);
    enlist_vm_rg_node(&vma0->vm_freerg_list, first_rg);
  
